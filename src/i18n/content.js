@@ -8,6 +8,7 @@ const LINKS = {
   whatsapp: "https://wa.me/5511949737730",
   veryonRepo: "https://github.com/omatosz/veryon",
   veryonLanding: "https://omatosz.github.io/veryon/",
+  veryonRules: "https://github.com/omatosz/veryon/tree/main/detection/rules",
 };
 
 export { LINKS };
@@ -31,6 +32,10 @@ export const content = {
       closeMenu: "Fechar menu",
       language: "Idioma do site",
       switchTo: { pt: "Mudar para português", en: "Mudar para inglês" },
+      github: "Perfil no GitHub",
+      linkedin: "Perfil no LinkedIn",
+      motionOff: "Pausar animações",
+      motionOn: "Retomar animações",
     },
     hero: {
       eyebrow: "Analista de suporte / Desenvolvedor backend",
@@ -42,13 +47,12 @@ export const content = {
       ctaContact: "Falar comigo",
       location: "São Paulo, BR",
       coords: "23°33'S 46°38'W",
-      scroll: "Role",
+      scroll: "Rolar",
       photoAlt: "Foto de Leandro Matos",
       stackLabel: "Stack",
     },
     ticker: ["Blue team", "Red team", "Backend", "SOC/SIEM", "Detecção", "Resposta a incidentes", "Threat intel", "Python", "FastAPI", "Docker"],
     about: {
-      eyebrow: "Sobre",
       title: "Entendo o sistema inteiro antes de defendê-lo.",
       titleHighlight: "sistema inteiro",
       body: [
@@ -78,9 +82,8 @@ export const content = {
       ],
     },
     work: {
-      eyebrow: "Projetos",
       title: "O que construí até aqui",
-      intro: "Projetos próprios, construídos de ponta a ponta. Quando o projeto permite, o código está aberto.",
+      intro: "Projetos próprios, construídos de ponta a ponta. O código está aberto no GitHub.",
       featured: {
         label: "Projeto em destaque",
         period: "Ago a set 2026",
@@ -88,16 +91,23 @@ export const content = {
         tagline: "SOC/SIEM completo, do ataque ao bloqueio",
         description:
           "Recebe ataques reais num honeypot, coleta logs de Windows e Linux, detecta com regras Sigma, cruza cada IP com três fontes de reputação e responde bloqueando em dois pontos da stack. A prevenção começa em modo de observação e respeita sete trilhos de segurança antes de agir sozinha.",
-        stats: [
-          { value: 12, label: "serviços em containers" },
-          { value: 8, label: "sinais de análise de API" },
-          { value: 10, label: "políticas de prevenção" },
-          { value: 7, label: "trilhos de segurança" },
-          { value: 15, label: "testes automatizados" },
-          { value: 17824, label: "linhas de código" },
+        logoAlt: "Logo do Veryon, uma cobra enrolada num escudo rachado",
+        facts: [
+          { term: "Serviços", value: "12", text: "em containers Docker" },
+          { term: "Detecção", value: "8", text: "regras Sigma mapeadas ao MITRE ATT&CK", href: LINKS.veryonRules },
+          { term: "Prevenção", value: "10", text: "políticas e 7 trilhos de segurança" },
+          { term: "Reputação", value: "3", text: "fontes consultadas para cada IP" },
         ],
         pipelineTitle: "O caminho de um ataque",
-        pipelineHint: "Clique numa etapa para ver o que acontece nela.",
+        pipelineHint: "Escolha uma etapa para ver o que acontece nela.",
+        pipelineControls: {
+          pause: "Pausar",
+          play: "Reproduzir",
+          pauseLabel: "Pausar a troca automática de etapas",
+          playLabel: "Retomar a troca automática de etapas",
+          prev: "Etapa anterior",
+          next: "Próxima etapa",
+        },
         stageWord: "Etapa",
         stages: [
           {
@@ -164,10 +174,9 @@ export const content = {
         stack: ["Python", "FastAPI", "PostgreSQL", "TimescaleDB", "Redis", "React", "TypeScript", "Docker"],
         links: [
           { label: "Repositório", href: LINKS.veryonRepo },
-          { label: "Landing page", href: LINKS.veryonLanding },
+          { label: "Site do projeto", href: LINKS.veryonLanding },
         ],
       },
-      moreLabel: { one: "Outro projeto", many: "Outros projetos" },
       projects: [
         {
           name: "Perfil animado do GitHub",
@@ -188,7 +197,6 @@ export const content = {
       ],
     },
     journey: {
-      eyebrow: "Trajetória",
       title: "Formação, atuação e o que venho construindo",
       roleLabel: "Atuação",
       roleTitle: "Analista de suporte técnico",
@@ -205,7 +213,6 @@ export const content = {
       ],
     },
     contact: {
-      eyebrow: "Contato",
       title: "Tem uma ideia de projeto para desenvolvimento? Vamos conversar.",
       text: "Respondo por aqui, por e-mail ou pelo LinkedIn.",
       channelsTitle: "Canais",
@@ -220,7 +227,7 @@ export const content = {
         namePh: "Seu nome",
         email: "E-mail",
         emailPh: "voce@empresa.com",
-        subject: "Assunto",
+        subject: "Assunto (opcional)",
         subjectPh: "Vaga, projeto ou parceria",
         message: "Mensagem",
         messagePh: "Conte um pouco sobre a oportunidade ou o motivo do contato.",
@@ -229,6 +236,12 @@ export const content = {
         success: "Mensagem enviada. Respondo em breve.",
         error: "A mensagem não foi enviada. Tente de novo ou escreva para lehleoooo@icloud.com.",
         defaultSubject: "Contato pelo portfólio",
+        errors: {
+          name: "Escreva seu nome.",
+          emailEmpty: "Escreva seu e-mail.",
+          emailInvalid: "Esse e-mail parece incompleto. Confira o @ e o domínio.",
+          message: "Escreva a mensagem.",
+        },
       },
     },
     footer: {
@@ -255,6 +268,10 @@ export const content = {
       closeMenu: "Close menu",
       language: "Site language",
       switchTo: { pt: "Switch to Portuguese", en: "Switch to English" },
+      github: "GitHub profile",
+      linkedin: "LinkedIn profile",
+      motionOff: "Pause animations",
+      motionOn: "Resume animations",
     },
     hero: {
       eyebrow: "Support analyst / Backend developer",
@@ -272,7 +289,6 @@ export const content = {
     },
     ticker: ["Blue team", "Red team", "Backend", "SOC/SIEM", "Detection", "Incident response", "Threat intel", "Python", "FastAPI", "Docker"],
     about: {
-      eyebrow: "About",
       title: "I learn the whole system before I defend it.",
       titleHighlight: "whole system",
       body: [
@@ -302,9 +318,8 @@ export const content = {
       ],
     },
     work: {
-      eyebrow: "Work",
       title: "What I've built so far",
-      intro: "Personal projects, built end to end. When a project allows it, the code is open.",
+      intro: "Personal projects, built end to end. The code is open on GitHub.",
       featured: {
         label: "Featured project",
         period: "Aug to Sep 2026",
@@ -312,16 +327,23 @@ export const content = {
         tagline: "A complete SOC/SIEM, from attack to block",
         description:
           "It takes real attacks on a honeypot, collects Windows and Linux logs, detects with Sigma rules, checks every IP against three reputation sources and responds by blocking at two points of the stack. Prevention starts in observation mode and respects seven safety rails before acting on its own.",
-        stats: [
-          { value: 12, label: "containerized services" },
-          { value: 8, label: "API analysis signals" },
-          { value: 10, label: "prevention policies" },
-          { value: 7, label: "safety rails" },
-          { value: 15, label: "automated tests" },
-          { value: 17824, label: "lines of code" },
+        logoAlt: "Veryon logo, a snake coiled around a cracked shield",
+        facts: [
+          { term: "Services", value: "12", text: "in Docker containers" },
+          { term: "Detection", value: "8", text: "Sigma rules mapped to MITRE ATT&CK", href: LINKS.veryonRules },
+          { term: "Prevention", value: "10", text: "policies and 7 safety rails" },
+          { term: "Reputation", value: "3", text: "sources checked for every IP" },
         ],
         pipelineTitle: "The path of an attack",
-        pipelineHint: "Click a stage to see what happens there.",
+        pipelineHint: "Pick a stage to see what happens there.",
+        pipelineControls: {
+          pause: "Pause",
+          play: "Play",
+          pauseLabel: "Pause the automatic stage change",
+          playLabel: "Resume the automatic stage change",
+          prev: "Previous stage",
+          next: "Next stage",
+        },
         stageWord: "Stage",
         stages: [
           {
@@ -388,10 +410,9 @@ export const content = {
         stack: ["Python", "FastAPI", "PostgreSQL", "TimescaleDB", "Redis", "React", "TypeScript", "Docker"],
         links: [
           { label: "Repository", href: LINKS.veryonRepo },
-          { label: "Landing page", href: LINKS.veryonLanding },
+          { label: "Project site", href: LINKS.veryonLanding },
         ],
       },
-      moreLabel: { one: "Another project", many: "More projects" },
       projects: [
         {
           name: "Animated GitHub profile",
@@ -412,7 +433,6 @@ export const content = {
       ],
     },
     journey: {
-      eyebrow: "Journey",
       title: "Education, work and what I've been building",
       roleLabel: "Work",
       roleTitle: "Technical support analyst",
@@ -429,7 +449,6 @@ export const content = {
       ],
     },
     contact: {
-      eyebrow: "Contact",
       title: "Have a project idea to build? Let's talk.",
       text: "I reply here, by email or on LinkedIn.",
       channelsTitle: "Channels",
@@ -444,7 +463,7 @@ export const content = {
         namePh: "Your name",
         email: "Email",
         emailPh: "you@company.com",
-        subject: "Subject",
+        subject: "Subject (optional)",
         subjectPh: "Role, project or partnership",
         message: "Message",
         messagePh: "Tell me a bit about the opportunity or why you're reaching out.",
@@ -453,6 +472,12 @@ export const content = {
         success: "Message sent. I'll get back to you soon.",
         error: "The message wasn't sent. Try again or write to lehleoooo@icloud.com.",
         defaultSubject: "Contact from the portfolio",
+        errors: {
+          name: "Enter your name.",
+          emailEmpty: "Enter your email.",
+          emailInvalid: "That email looks incomplete. Check the @ and the domain.",
+          message: "Write your message.",
+        },
       },
     },
     footer: {
