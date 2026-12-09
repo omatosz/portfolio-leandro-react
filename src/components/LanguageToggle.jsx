@@ -2,7 +2,9 @@ import { motion } from "motion/react";
 import { useLang } from "../i18n/LanguageContext";
 
 // Botão PT / EN. O traço vermelho desliza até o idioma ativo; a troca dispara o
-// efeito de falha em todo texto visível (ver Glitch.jsx).
+// efeito de falha em todo texto visível (ver Glitch.jsx). O nome acessível começa
+// pela sigla que aparece na tela ("EN, mudar para inglês"), e um pseudo-elemento
+// aumenta a área de toque para uns 44 px de altura sem mexer no cabeçalho.
 export function LanguageToggle({ id = "idioma", className = "" }) {
   const { lang, setLang, t } = useLang();
 
@@ -21,8 +23,10 @@ export function LanguageToggle({ id = "idioma", className = "" }) {
               type="button"
               onClick={() => setLang(code)}
               aria-pressed={active}
-              aria-label={t.nav.switchTo[code]}
-              className={`relative px-1.5 py-1 transition-colors duration-300 ${active ? "text-cream-50" : "text-cream-500 hover:text-cream-50"}`}
+              aria-label={`${code.toUpperCase()}, ${t.nav.switchTo[code]}`}
+              className={`relative px-1.5 py-1 transition-colors duration-300 after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] ${
+                active ? "text-cream-50" : "text-cream-500 hover:text-cream-50"
+              }`}
             >
               {code}
               {active && (

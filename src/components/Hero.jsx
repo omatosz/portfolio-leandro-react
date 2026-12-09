@@ -1,10 +1,11 @@
 import { motion } from "motion/react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { useLang } from "../i18n/LanguageContext";
 import { Glitch } from "./Glitch";
 import { HeroName } from "./HeroName";
 import { TECNOLOGIAS } from "../data/tecnologias";
-import foto from "../assets/leandro-retrato.jpg";
+import foto640 from "../assets/leandro-retrato-640.webp";
+import foto960 from "../assets/leandro-retrato-960.webp";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -38,7 +39,7 @@ export function Hero() {
             ]}
           />
 
-          <motion.p {...rise(0.3)} className="label mt-9 text-cream-300">
+          <motion.p {...rise(0.3)} className="label mt-9 text-balance text-cream-300">
             <Glitch text={h.eyebrow} />
           </motion.p>
           <motion.div {...rise(0.4)} className="mt-5 max-w-xl space-y-3">
@@ -47,13 +48,14 @@ export function Hero() {
           </motion.div>
 
           <motion.div {...rise(0.5)} className="mt-10 flex flex-wrap gap-3">
+            {/* texto preto no vermelho: 4,5:1, o mesmo par da fita e do contato */}
             <a
               href="#projetos"
-              className="group relative isolate inline-flex items-center gap-3 overflow-hidden bg-red-500 px-6 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-cream-50"
+              className="group relative isolate inline-flex items-center gap-3 overflow-hidden bg-red-500 px-6 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-ink-950"
             >
               <span aria-hidden="true" className="absolute inset-0 -z-10 origin-left scale-x-0 bg-cream-50 transition-transform duration-500 ease-snap group-hover:scale-x-100" />
-              <Glitch text={h.ctaWork} className="transition-colors duration-300 group-hover:text-ink-950" />
-              <ArrowDown size={16} aria-hidden="true" className="transition-all duration-300 group-hover:translate-y-0.5 group-hover:text-ink-950" />
+              <Glitch text={h.ctaWork} />
+              <ArrowDown size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-y-0.5" />
             </a>
             <a
               href="#contato"
@@ -61,16 +63,27 @@ export function Hero() {
             >
               <span aria-hidden="true" className="absolute inset-0 -z-10 origin-left scale-x-0 bg-cream-50 transition-transform duration-500 ease-snap group-hover:scale-x-100" />
               <Glitch text={h.ctaContact} className="transition-colors duration-300 group-hover:text-ink-950" />
-              <ArrowUpRight size={16} aria-hidden="true" className="transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink-950" />
+              <ArrowRight size={16} aria-hidden="true" className="transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-ink-950" />
             </a>
           </motion.div>
         </div>
 
         <motion.div {...rise(0.2)} className="lg:col-span-5">
-          {/* foto com moldura fina e uma faixa translúcida embaixo com as tecnologias */}
+          {/* foto com moldura fina e uma faixa translúcida embaixo com as tecnologias.
+              No celular o recorte é quadrado, para o projeto não ficar tão longe do topo. */}
           <figure className="border border-cream-50/20 p-2">
             <div className="relative overflow-hidden">
-              <img src={foto} alt={h.photoAlt} width="960" height="1200" className="block aspect-[4/5] w-full object-cover" />
+              <img
+                src={foto960}
+                srcSet={`${foto640} 640w, ${foto960} 960w`}
+                sizes="(min-width: 1024px) 36vw, (min-width: 640px) 90vw, 100vw"
+                alt={h.photoAlt}
+                width="960"
+                height="1200"
+                fetchPriority="high"
+                decoding="async"
+                className="block aspect-square w-full object-cover object-[50%_18%] sm:aspect-[4/5]"
+              />
               <div className="absolute inset-x-0 bottom-0 flex items-center gap-5 border-t border-cream-50/15 bg-ink-950/55 px-4 py-3 backdrop-blur-md sm:px-5">
                 <span aria-hidden="true" className="label hidden shrink-0 text-cream-300 sm:block">
                   {h.stackLabel}
@@ -105,7 +118,7 @@ export function Hero() {
         <span>
           <Glitch text={h.location} /> <span aria-hidden="true">/</span> {h.coords}
         </span>
-        <a href="#sobre" className="inline-flex items-center gap-2 transition-colors hover:text-cream-50">
+        <a href="#sobre" className="-my-3 inline-flex items-center gap-2 py-3 transition-colors hover:text-cream-50">
           <Glitch text={h.scroll} />
           <ArrowDown size={13} aria-hidden="true" />
         </a>

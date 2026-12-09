@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useMotionPref } from "../hooks/MotionPref";
 
 // Nome do topo, letra por letra. Ao abrir, as letras embaralham e assentam da
 // esquerda para a direita; ao passar o mouse, a letra estica (eixo de largura da
@@ -7,20 +8,17 @@ import { useEffect, useState } from "react";
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&$@/<>01";
 
-function reduced() {
-  return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-}
-
 function randomGlyph() {
   return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
 }
 
 export function HeroName({ lines }) {
+  const { reduced } = useMotionPref();
   const full = lines.map((line) => line.text).join("");
-  const [shown, setShown] = useState(() => (reduced() ? full : Array.from(full, randomGlyph).join("")));
+  const [shown, setShown] = useState(() => (reduced ? full : Array.from(full, randomGlyph).join("")));
 
   useEffect(() => {
-    if (reduced()) {
+    if (reduced) {
       setShown(full);
       return undefined;
     }
@@ -38,12 +36,15 @@ export function HeroName({ lines }) {
     };
     timer = setTimeout(tick, 45);
     return () => clearTimeout(timer);
-  }, [full]);
+  }, [full, reduced]);
 
   let offset = 0;
   return (
-    // o nome não tem acento nem cedilha, então fica com a entrelinha mais justa
-    <h1 className="display text-[clamp(5rem,15.5vw,14rem)] leading-[0.84]">
+    // o nome não tem acento nem cedilha, então fica com a entrelinha mais justa.
+    // Abaixo do lg a foto vai para baixo e o nome ocupa a largura toda (25vw deixa
+    // "LEANDRO" em uns 85% da linha, com folga para a letra esticada no toque);
+    // do lg em diante divide a tela com a foto e volta para 15.5vw.
+    <h1 className="display text-[clamp(4rem,25vw,14rem)] leading-[0.84] lg:text-[clamp(5rem,15.5vw,14rem)]">
       <span className="sr-only">{lines.map((line) => line.text).join(" ")}</span>
       <span aria-hidden="true">
         {lines.map((line, li) => {
